@@ -1,0 +1,1199 @@
+[
+  {
+    "id": "reference-lm2596-to220-5-buck",
+    "changes": "Input schematic imported with embedded source symbols and explicit OpenPE-derived adjustable model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "lm2596-5",
+      "derivedModel": {
+        "id": "openpe-lm2596-adj",
+        "library": "OpenPE:lm2596-adj-derived",
+        "subcircuit": "OPENPE_DERIVED_LM2596_ADJ_TRANS",
+        "sourceModelId": "lm2596-5",
+        "sourceSha256": "bf883d939dbdce9c9146f9fd6d6c090e7cfb7afb5aaa01b6b8391ca06dbe8134",
+        "sourceSubcircuit": "LM2596_5P0_TRANS",
+        "referenceVoltage": 1.235,
+        "description": "OpenPE-derived adjustable model based on the official TI LM2596 5 V model; internal feedback divider removed. Not a TI-issued ADJ model."
+      },
+      "originalIdentity": "Regulator_Switching:LM22676MR-ADJ",
+      "symbolIdentity": "Reference_lm2596_to220_5_buck",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R3"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "R1",
+        "R2"
+      ],
+      "initializedComponents": [
+        "C1",
+        "C2"
+      ]
+    },
+    "schematic": {
+      "components": 23,
+      "wires": 33
+    },
+    "pcb": {
+      "footprints": 9,
+      "pads": 25,
+      "tracks": 27,
+      "vias": 2,
+      "zones": 2,
+      "graphics": 243,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 2,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "04b45c70-6b9f-42ee-8d6b-a8bf3a49bc25",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 26.5,
+              "y": 42.5
+            },
+            {
+              "x": 73.5,
+              "y": 42.5
+            },
+            {
+              "x": 73.5,
+              "y": 72.5
+            },
+            {
+              "x": 26.5,
+              "y": 72.5
+            }
+          ],
+          "after": [
+            {
+              "x": 27,
+              "y": 43
+            },
+            {
+              "x": 73,
+              "y": 43
+            },
+            {
+              "x": 73,
+              "y": 72
+            },
+            {
+              "x": 27,
+              "y": 72
+            }
+          ]
+        },
+        {
+          "id": "2e2d05dc-3ed3-4809-a03e-e7fb3bb248bd",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 26.5,
+              "y": 42.5
+            },
+            {
+              "x": 73.5,
+              "y": 42.5
+            },
+            {
+              "x": 73.5,
+              "y": 72.5
+            },
+            {
+              "x": 26.5,
+              "y": 72.5
+            }
+          ],
+          "after": [
+            {
+              "x": 27,
+              "y": 43
+            },
+            {
+              "x": 73,
+              "y": 43
+            },
+            {
+              "x": 73,
+              "y": 72
+            },
+            {
+              "x": 27,
+              "y": 72
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-tps61046-bga6-boost",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 1000 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. TPS61046 enabled copper zones are refilled by KiCad 10.0.1 with a 0.25 mm minimum clearance. Native island removal and saved contours are preserved. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-tps61046",
+      "originalIdentity": "Regulator_Switching:TPS61099x",
+      "symbolIdentity": "Reference_tps61046_bga6_boost",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R3"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "R1"
+      ],
+      "initializedComponents": [
+        "C1",
+        "C2",
+        "C3"
+      ]
+    },
+    "schematic": {
+      "components": 22,
+      "wires": 34
+    },
+    "pcb": {
+      "footprints": 10,
+      "pads": 23,
+      "tracks": 38,
+      "vias": 8,
+      "zones": 3,
+      "graphics": 115,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 3,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "ad65a479-9a23-496d-bf52-71cbf27116a6",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 40.2794,
+              "y": 43.4575
+            },
+            {
+              "x": 59.7206,
+              "y": 43.4575
+            },
+            {
+              "x": 59.7206,
+              "y": 56.5425
+            },
+            {
+              "x": 40.2794,
+              "y": 56.5425
+            }
+          ],
+          "after": [
+            {
+              "x": 40.7794,
+              "y": 43.9575
+            },
+            {
+              "x": 59.2206,
+              "y": 43.9575
+            },
+            {
+              "x": 59.2206,
+              "y": 56.0425
+            },
+            {
+              "x": 40.7794,
+              "y": 56.0425
+            }
+          ]
+        },
+        {
+          "id": "49081fa0-1f6a-43f1-94e2-793ea732967f",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 40.2794,
+              "y": 43.4575
+            },
+            {
+              "x": 59.7206,
+              "y": 43.4575
+            },
+            {
+              "x": 59.7206,
+              "y": 56.5425
+            },
+            {
+              "x": 40.2794,
+              "y": 56.5425
+            }
+          ],
+          "after": [
+            {
+              "x": 40.7794,
+              "y": 43.9575
+            },
+            {
+              "x": 59.2206,
+              "y": 43.9575
+            },
+            {
+              "x": 59.2206,
+              "y": 56.0425
+            },
+            {
+              "x": 40.7794,
+              "y": 56.0425
+            }
+          ]
+        }
+      ]
+    },
+    "copperFill": {
+      "operation": "KiCad refill",
+      "version": "10.0.1",
+      "minimumClearanceMm": 0.25
+    }
+  },
+  {
+    "id": "reference-lm2735-msop8-sepic",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lm2735y",
+      "originalIdentity": "Regulator_Switching:TLV61047DDC",
+      "symbolIdentity": "Reference_lm2735_msop8_sepic",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R4"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "R2"
+      ],
+      "initializedComponents": []
+    },
+    "schematic": {
+      "components": 28,
+      "wires": 48
+    },
+    "pcb": {
+      "footprints": 14,
+      "pads": 39,
+      "tracks": 55,
+      "vias": 4,
+      "zones": 2,
+      "graphics": 225,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 2,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "79d98795-961a-40aa-9ba6-53fe2618ad36",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 39.125,
+              "y": 37.9
+            },
+            {
+              "x": 60.875,
+              "y": 37.9
+            },
+            {
+              "x": 60.875,
+              "y": 63.925
+            },
+            {
+              "x": 39.125,
+              "y": 63.925
+            }
+          ],
+          "after": [
+            {
+              "x": 39.625,
+              "y": 38.4
+            },
+            {
+              "x": 60.375,
+              "y": 38.4
+            },
+            {
+              "x": 60.375,
+              "y": 63.425
+            },
+            {
+              "x": 39.625,
+              "y": 63.425
+            }
+          ]
+        },
+        {
+          "id": "b18992fa-c3b0-4655-87c7-c05fd1eb389a",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 39.125,
+              "y": 37.9
+            },
+            {
+              "x": 60.875,
+              "y": 37.9
+            },
+            {
+              "x": 60.875,
+              "y": 63.925
+            },
+            {
+              "x": 39.125,
+              "y": 63.925
+            }
+          ],
+          "after": [
+            {
+              "x": 39.625,
+              "y": 38.4
+            },
+            {
+              "x": 60.375,
+              "y": 38.4
+            },
+            {
+              "x": 60.375,
+              "y": 63.425
+            },
+            {
+              "x": 39.625,
+              "y": 63.425
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lm25017-wson8-flybuck",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lm25017",
+      "originalIdentity": "Regulator_Switching:LM25017",
+      "symbolIdentity": "Reference_lm25017_wson8_flybuck",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R7",
+          "R8"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "L1",
+        "C5"
+      ],
+      "initializedComponents": [],
+      "magnetic": {
+        "windingRatio": "1:1"
+      }
+    },
+    "schematic": {
+      "components": 40,
+      "wires": 73
+    },
+    "pcb": {
+      "footprints": 21,
+      "pads": 59,
+      "tracks": 94,
+      "vias": 12,
+      "zones": 6,
+      "graphics": 375,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 6,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "ff8e03fc-8feb-5193-a859-9b385cc1dd38",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 38.7329,
+              "y": 41.3
+            },
+            {
+              "x": 61.2671,
+              "y": 41.3
+            },
+            {
+              "x": 61.25,
+              "y": 54.35
+            },
+            {
+              "x": 38.7329,
+              "y": 54.375
+            }
+          ],
+          "after": [
+            {
+              "x": 39.2329,
+              "y": 41.8
+            },
+            {
+              "x": 60.7671,
+              "y": 41.8
+            },
+            {
+              "x": 60.7671,
+              "y": 54.350536
+            },
+            {
+              "x": 39.2329,
+              "y": 54.374445
+            }
+          ]
+        },
+        {
+          "id": "adea4af3-7317-5c6e-a16b-02f27bc0e79b",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 38.7329,
+              "y": 41.3
+            },
+            {
+              "x": 61.2671,
+              "y": 41.3
+            },
+            {
+              "x": 61.25,
+              "y": 54.35
+            },
+            {
+              "x": 38.7329,
+              "y": 54.375
+            }
+          ],
+          "after": [
+            {
+              "x": 39.2329,
+              "y": 41.8
+            },
+            {
+              "x": 60.7671,
+              "y": 41.8
+            },
+            {
+              "x": 60.7671,
+              "y": 54.350536
+            },
+            {
+              "x": 39.2329,
+              "y": 54.374445
+            }
+          ]
+        },
+        {
+          "id": "db749a84-cf4f-5118-adee-a87764e36821",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 38.7329,
+              "y": 54.375
+            },
+            {
+              "x": 38.7329,
+              "y": 81.75
+            },
+            {
+              "x": 61.2671,
+              "y": 81.775
+            },
+            {
+              "x": 61.25,
+              "y": 54.35
+            }
+          ],
+          "after": [
+            {
+              "x": 39.2329,
+              "y": 54.374445
+            },
+            {
+              "x": 39.2329,
+              "y": 81.275
+            },
+            {
+              "x": 60.7671,
+              "y": 81.275
+            },
+            {
+              "x": 60.7671,
+              "y": 54.350536
+            }
+          ]
+        },
+        {
+          "id": "353d816b-0119-525a-a277-96aff827a339",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 38.7329,
+              "y": 54.375
+            },
+            {
+              "x": 38.7329,
+              "y": 81.75
+            },
+            {
+              "x": 61.2671,
+              "y": 81.775
+            },
+            {
+              "x": 61.25,
+              "y": 54.35
+            }
+          ],
+          "after": [
+            {
+              "x": 39.2329,
+              "y": 54.374445
+            },
+            {
+              "x": 39.2329,
+              "y": 81.275
+            },
+            {
+              "x": 60.7671,
+              "y": 81.275
+            },
+            {
+              "x": 60.7671,
+              "y": 54.350536
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lm5001-soic8-boost",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lm5001",
+      "originalIdentity": "Regulator_Switching:LM5001MA",
+      "symbolIdentity": "Reference_lm5001_soic8_boost",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R7"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [],
+      "initializedComponents": []
+    },
+    "schematic": {
+      "components": 30,
+      "wires": 46
+    },
+    "pcb": {
+      "footprints": 15,
+      "pads": 36,
+      "tracks": 49,
+      "vias": 6,
+      "zones": 2,
+      "graphics": 203,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 2,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "f9ed5ec9-0b0a-49db-8840-d74b0a9cb04a",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 32.3446,
+              "y": 39.96
+            },
+            {
+              "x": 67.6554,
+              "y": 39.96
+            },
+            {
+              "x": 67.6554,
+              "y": 61.3334
+            },
+            {
+              "x": 32.3446,
+              "y": 61.3334
+            }
+          ],
+          "after": [
+            {
+              "x": 32.8446,
+              "y": 40.46
+            },
+            {
+              "x": 67.1554,
+              "y": 40.46
+            },
+            {
+              "x": 67.1554,
+              "y": 60.8334
+            },
+            {
+              "x": 32.8446,
+              "y": 60.8334
+            }
+          ]
+        },
+        {
+          "id": "4a8e1398-092f-40e0-9e30-d0a7c3caa7fb",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 32.3446,
+              "y": 39.96
+            },
+            {
+              "x": 67.6554,
+              "y": 39.96
+            },
+            {
+              "x": 67.6554,
+              "y": 61.3334
+            },
+            {
+              "x": 32.3446,
+              "y": 61.3334
+            }
+          ],
+          "after": [
+            {
+              "x": 32.8446,
+              "y": 40.46
+            },
+            {
+              "x": 67.1554,
+              "y": 40.46
+            },
+            {
+              "x": 67.1554,
+              "y": 60.8334
+            },
+            {
+              "x": 32.8446,
+              "y": 60.8334
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lm27761-wson8-pump",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lm27761",
+      "originalIdentity": "Regulator_SwitchedCapacitor:LM27761",
+      "symbolIdentity": "Reference_lm27761_wson8_pump",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R3"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "R1"
+      ],
+      "initializedComponents": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "schematic": {
+      "components": 22,
+      "wires": 46
+    },
+    "pcb": {
+      "footprints": 9,
+      "pads": 39,
+      "tracks": 45,
+      "vias": 8,
+      "zones": 5,
+      "graphics": 116,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 6,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "b0b26686-9730-4ce2-8117-f87dadc8fa3a",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 30.15,
+              "y": 40.85
+            },
+            {
+              "x": 69.85,
+              "y": 40.85
+            },
+            {
+              "x": 69.85,
+              "y": 59.15
+            },
+            {
+              "x": 30.15,
+              "y": 59.15
+            }
+          ],
+          "after": [
+            {
+              "x": 30.65,
+              "y": 41.35
+            },
+            {
+              "x": 69.35,
+              "y": 41.35
+            },
+            {
+              "x": 69.35,
+              "y": 58.65
+            },
+            {
+              "x": 30.65,
+              "y": 58.65
+            }
+          ]
+        },
+        {
+          "id": "f470dc46-d3ef-4050-a870-e60407b22a22",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 30.15,
+              "y": 40.85
+            },
+            {
+              "x": 69.85,
+              "y": 40.85
+            },
+            {
+              "x": 69.85,
+              "y": 59.15
+            },
+            {
+              "x": 30.15,
+              "y": 59.15
+            }
+          ],
+          "after": [
+            {
+              "x": 30.65,
+              "y": 41.35
+            },
+            {
+              "x": 69.35,
+              "y": 41.35
+            },
+            {
+              "x": 69.35,
+              "y": 58.65
+            },
+            {
+              "x": 30.65,
+              "y": 58.65
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lmr12010-sot236-buck",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lmr12010x",
+      "originalIdentity": "Regulator_Switching:LMR50410",
+      "symbolIdentity": "Reference_lmr12010_sot236_buck",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R4"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [],
+      "initializedComponents": []
+    },
+    "schematic": {
+      "components": 31,
+      "wires": 54
+    },
+    "pcb": {
+      "footprints": 17,
+      "pads": 62,
+      "tracks": 53,
+      "vias": 7,
+      "zones": 4,
+      "graphics": 293,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 4,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "42c3c636-0718-497a-8870-5469104efb9b",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 22.5,
+              "y": 43.8
+            },
+            {
+              "x": 77.5,
+              "y": 43.8
+            },
+            {
+              "x": 77.5,
+              "y": 69.3
+            },
+            {
+              "x": 22.5,
+              "y": 69.3
+            }
+          ],
+          "after": [
+            {
+              "x": 23,
+              "y": 44.3
+            },
+            {
+              "x": 77,
+              "y": 44.3
+            },
+            {
+              "x": 77,
+              "y": 68.8
+            },
+            {
+              "x": 23,
+              "y": 68.8
+            }
+          ]
+        },
+        {
+          "id": "2d7ba382-daf0-4110-9096-04a232b0793e",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 22.5,
+              "y": 43.8
+            },
+            {
+              "x": 77.5,
+              "y": 43.8
+            },
+            {
+              "x": 77.5,
+              "y": 69.3
+            },
+            {
+              "x": 22.5,
+              "y": 69.3
+            }
+          ],
+          "after": [
+            {
+              "x": 23,
+              "y": 44.3
+            },
+            {
+              "x": 77,
+              "y": 44.3
+            },
+            {
+              "x": 77,
+              "y": 68.8
+            },
+            {
+              "x": 23,
+              "y": 68.8
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lmr70503-bga8-buckboost",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lmr70503",
+      "originalIdentity": "Regulator_Switching:LMR70503",
+      "symbolIdentity": "Reference_lmr70503_bga8_buckboost",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R5"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "C2",
+        "R3"
+      ],
+      "initializedComponents": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    "schematic": {
+      "components": 24,
+      "wires": 47
+    },
+    "pcb": {
+      "footprints": 13,
+      "pads": 40,
+      "tracks": 54,
+      "vias": 10,
+      "zones": 2,
+      "graphics": 177,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 2,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "fb61dd48-fc40-4b6c-b37a-e5a3a370fc55",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 30.7375,
+              "y": 46.3422
+            },
+            {
+              "x": 69.2625,
+              "y": 46.3422
+            },
+            {
+              "x": 69.2625,
+              "y": 53.6578
+            },
+            {
+              "x": 30.7375,
+              "y": 53.6578
+            }
+          ],
+          "after": [
+            {
+              "x": 31.2375,
+              "y": 46.8422
+            },
+            {
+              "x": 68.7625,
+              "y": 46.8422
+            },
+            {
+              "x": 68.7625,
+              "y": 53.1578
+            },
+            {
+              "x": 31.2375,
+              "y": 53.1578
+            }
+          ]
+        },
+        {
+          "id": "e12c5db3-e02b-42ab-a03b-4c0f48d79e39",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 30.7375,
+              "y": 46.3422
+            },
+            {
+              "x": 69.2625,
+              "y": 46.3422
+            },
+            {
+              "x": 69.2625,
+              "y": 53.6578
+            },
+            {
+              "x": 30.7375,
+              "y": 53.6578
+            }
+          ],
+          "after": [
+            {
+              "x": 31.2375,
+              "y": 46.8422
+            },
+            {
+              "x": 68.7625,
+              "y": 46.8422
+            },
+            {
+              "x": 68.7625,
+              "y": 53.1578
+            },
+            {
+              "x": 31.2375,
+              "y": 53.1578
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reference-lm2598-to220-7-buck",
+    "changes": "Input schematic imported with embedded source symbols and explicit TI model pin assignments. Terminal assemblies, virtual sources, power flags and output loads share a row spanning the lower circuit. All virtual output loads are 100 ohms. Virtual components have no Footprint and use 2.54 mm source leads with load leads extended to matching rail-label and official triangular-GND levels; completed electrical values and series resistance are recorded in simulation provenance. Reference and Value instance text is arranged clear of symbols and wiring. Supply and return power flags and reviewed pin declarations support bounded ERC. Board-edge copper-zone boundaries are clipped to a 0.5 mm board inset; internal partitions, local zones, expert PCB placement and routed copper are retained. Native filled polygons are retained. Printing settings omitted.",
+    "simulation": {
+      "modelId": "reference-lm2598-adj",
+      "originalIdentity": "Regulator_Switching:LM22676MR-ADJ",
+      "symbolIdentity": "Reference_lm2598_to220_7_buck",
+      "testbench": {
+        "source": "V1",
+        "loads": [
+          "R5"
+        ],
+        "placement": "distributed-above-circuit",
+        "virtual": true
+      },
+      "correctedComponents": [
+        "R1"
+      ],
+      "initializedComponents": [
+        "C3"
+      ]
+    },
+    "schematic": {
+      "components": 32,
+      "wires": 52
+    },
+    "pcb": {
+      "footprints": 16,
+      "pads": 37,
+      "tracks": 55,
+      "vias": 7,
+      "zones": 2,
+      "graphics": 314,
+      "unlinkedReferences": []
+    },
+    "filledPolygons": 2,
+    "zoneBoundaryAdjustments": {
+      "insetMm": 0.5,
+      "zones": [
+        {
+          "id": "7c68c994-8ce9-4872-98ea-bff6a258403a",
+          "layer": "F.Cu",
+          "before": [
+            {
+              "x": 33.65,
+              "y": 61.06
+            },
+            {
+              "x": 66.35,
+              "y": 61.06
+            },
+            {
+              "x": 66.35,
+              "y": 110.02
+            },
+            {
+              "x": 33.65,
+              "y": 110.02
+            }
+          ],
+          "after": [
+            {
+              "x": 34.15,
+              "y": 61.56
+            },
+            {
+              "x": 65.85,
+              "y": 61.56
+            },
+            {
+              "x": 65.85,
+              "y": 109.52
+            },
+            {
+              "x": 34.15,
+              "y": 109.52
+            }
+          ]
+        },
+        {
+          "id": "06ec3c9c-3ba5-4a6c-bf5a-32e37e945f9e",
+          "layer": "B.Cu",
+          "before": [
+            {
+              "x": 33.65,
+              "y": 61.06
+            },
+            {
+              "x": 66.35,
+              "y": 61.06
+            },
+            {
+              "x": 66.35,
+              "y": 110.02
+            },
+            {
+              "x": 33.65,
+              "y": 110.02
+            }
+          ],
+          "after": [
+            {
+              "x": 34.15,
+              "y": 61.56
+            },
+            {
+              "x": 65.85,
+              "y": 61.56
+            },
+            {
+              "x": 65.85,
+              "y": 109.52
+            },
+            {
+              "x": 34.15,
+              "y": 109.52
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

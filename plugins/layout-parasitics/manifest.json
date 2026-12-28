@@ -1,0 +1,28 @@
+{
+  "id": "layout-parasitics@openpe",
+  "name": "Layout Parasitics",
+  "description": "Extract R/L networks and measure copper routes by net, terminal or component tag.",
+  "detail": "Inspect PCB nets, measure routes between tagged components or two terminals, and copy or import R/L results.",
+  "version": "2.2.0",
+  "author": "AiPE",
+  "category": "PCB design",
+  "capabilities": [
+    "Copper R/L networks",
+    "Filled copper zones",
+    "SPICE subcircuits",
+    "Schematic import",
+    "Two-terminal measurement",
+    "Component tag measurements"
+  ],
+  "apiVersion": 1,
+  "runtime": "builtin",
+  "permissions": [],
+  "contributes": {
+    "capabilities": [
+      "parasitics.extractNetwork",
+      "parasitics.measure",
+      "parasitics.importSchematic"
+    ]
+  },
+  "projectDirectory": "layout-parasitics"
+}

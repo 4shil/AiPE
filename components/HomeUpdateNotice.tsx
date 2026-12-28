@@ -1,0 +1,92 @@
+'use client';
+
+import { useEffect, useId, useState } from 'react';
+import { ArrowUpRight, Sparkles, X } from 'lucide-react';
+import styles from './HomeUpdateNotice.module.css';
+
+const highlightsByVersion: Readonly<Record<string, readonly { title: string; detail: string }[]>> =
+  {
+    '0.3.1': [
+      {
+        title: 'Altium Designer import',
+        detail:
+          'Import supported sheets and boards into a new KiCad project. The originals stay intact.',
+      },
+      {
+        title: 'Project conversations',
+        detail: 'Hover over a folder to see its conversations. Pin the ones you use most.',
+      },
+      {
+        title: 'Assembly',
+        detail: 'Repeated parts can share a verified STEP model and keep their own placement.',
+      },
+    ],
+  };
+
+export default function HomeUpdateNotice() {
+  const [version, setVersion] = useState<string | null>(null);
+  const [linkFailed, setLinkFailed] = useState(false);
+  const titleId = useId();
+
+  useEffect(() => {
+    let active = true;
+    void window.openpe
+      ?.updateNotice?.()
+      .then((value) => {
+        if (active) setVersion(value);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!version) return null;
+  const highlights = highlightsByVersion[version];
+
+  return (
+    <aside className={styles.notice} aria-labelledby={titleId}>
+      <header className={styles.header}>
+        <span className={styles.icon} aria-hidden="true">
+          <Sparkles size={16} />
+        </span>
+        <h2 id={titleId}>What’s new in AiPE {version}</h2>
+        <button
+          className={styles.dismiss}
+          type="button"
+          aria-label="Dismiss update notice"
+          title="Dismiss update notice"
+          onClick={() => {
+            setVersion(null);
+            void window.openpe?.dismissUpdateNotice().catch(() => {});
+          }}
+        >
+          <X size={16} aria-hidden="true" />
+        </button>
+      </header>
+      {highlights && (
+        <ul className={styles.highlights}>
+          {highlights.map(({ title, detail }) => (
+            <li key={title}>
+              <strong>{title}</strong>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <footer className={styles.footer}>
+        <button
+          className={styles.releaseNotes}
+          type="button"
+          onClick={() => {
+            setLinkFailed(false);
+            void window.openpe?.openUpdateReleaseNotes().catch(() => setLinkFailed(true));
+          }}
+        >
+          Release notes <ArrowUpRight size={14} aria-hidden="true" />
+        </button>
+        {linkFailed && <p role="alert">Could not open release notes.</p>}
+      </footer>
+    </aside>
+  );
+}

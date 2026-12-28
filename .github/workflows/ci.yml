@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Each push covers only its own range. A newer PR run covers the whole PR.
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'push' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Documentation and types
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'ubuntu-24.04' || 'windows-2022' }}
+    # A shared dependency change can affect every suite on this host.
+    timeout-minutes: 90
+    env:
+      OPENPE_CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Compare the entire push, including deletions and multi-commit pushes.
+          # The comparison uses trees and names, without historical file bodies.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          # Fast jobs restore the exact install or run npm ci. Avoid fetching
+          # npm's download cache as well on a warm run.
+          package-manager-cache: false
+          cache: ${{ github.event_name == 'workflow_dispatch' && 'npm' || '' }}
+      - name: Identify reusable inputs
+        if: github.event_name != 'workflow_dispatch'
+        id: keys
+        run: node scripts/ci.mjs cache-keys
+      - name: Restore locked dependencies
+        if: steps.keys.outputs.dependencies
+        id: dependencies
+        uses: actions/cache/restore@v6
+        with:
+          path: .openpe/ci-dependencies.bin
+          key: ${{ steps.keys.outputs.dependencies }}
+      - name: Restore TypeScript build information
+        if: steps.keys.outputs.types
+        id: types
+        uses: actions/cache/restore@v6
+        with:
+          path: tsconfig.tsbuildinfo
+          key: ${{ steps.keys.outputs.types }}-${{ github.sha }}
+          restore-keys: ${{ steps.keys.outputs.types }}-
+      - name: Restore compressed STEP previews
+        if: steps.keys.outputs.dependencies
+        id: previews
+        uses: actions/cache/restore@v6
+        with:
+          path: .openpe/ci-step-previews
+          key: step-v1-${{ hashFiles('server/step-preview-lock.json') }}
+      - name: Run fast checks and affected tests
+        if: github.event_name != 'workflow_dispatch'
+        run: npm run ci
+      # Only a successful main run publishes caches. Never share them with
+      # manual or release builds, which install and check from scratch.
+      - name: Stage newly generated STEP previews
+        if: github.event_name == 'push' && steps.keys.outputs.dependencies && steps.previews.outputs.cache-hit != 'true' && hashFiles('resources/assembly-previews/*.br')
+        id: generated
+        run: Copy-Item -LiteralPath resources/assembly-previews -Destination .openpe/ci-step-previews -Recurse
+      - name: Save compressed STEP previews
+        if: steps.generated.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: .openpe/ci-step-previews
+          key: ${{ steps.previews.outputs.cache-primary-key }}
+      - name: Save locked dependencies
+        if: github.event_name == 'push' && steps.keys.outputs.dependencies && steps.dependencies.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .openpe/ci-dependencies.bin
+          key: ${{ steps.keys.outputs.dependencies }}
+      - name: Save TypeScript build information
+        if: github.event_name == 'push' && steps.keys.outputs.types && steps.types.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: tsconfig.tsbuildinfo
+          key: ${{ steps.types.outputs.cache-primary-key }}
+      - name: Check documentation, architecture and types
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run ci -- checks
+
+  windows:
+    name: Windows x64 shard ${{ matrix.shard }}
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-2022
+    strategy: &shards
+      fail-fast: false
+      matrix:
+        shard: ['1/2', '2/2']
+    timeout-minutes: 90
+    steps: &test-steps
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm run ci -- test ${{ matrix.shard }}
+
+  macos:
+    name: macOS arm64 shard ${{ matrix.shard }}
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    strategy: *shards
+    timeout-minutes: 90
+    steps: *test-steps
+
+  linux:
+    name: Tests on Linux x64
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/release-build.yml
+    with:
+      linux_tests_only: true
+
+  # Keep the original host check names. Each manual check requires both shards.
+  windows-result:
+    name: Tests on Windows x64
+    needs: windows
+    if: always() && !cancelled() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.windows.result }}" = success
+
+  macos-result:
+    name: Tests on macOS arm64
+    needs: macos
+    if: always() && !cancelled() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.macos.result }}" = success
